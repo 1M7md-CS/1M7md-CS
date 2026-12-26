@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="190" viewBox="0 0 760 190" role="img" aria-labelledby="title description">
+  <title id="title">Git graph</title>
+  <desc id="description">A decorative network of red and purple Git branches that split and merge.</desc>
+  <defs>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#402638"/>
+    </pattern>
+    <linearGradient id="red" x1="0" x2="1" y1="0" y2="0" gradientUnits="objectBoundingBox">
+      <stop stop-color="#a62843"/>
+      <stop offset=".56" stop-color="#ff4058"/>
+      <stop offset="1" stop-color="#ff5269"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="759" height="189" rx="9" fill="#100c14" stroke="#372534"/>
+  <path d="M16 49.5H744" stroke="#2b1c29"/>
+  <rect x="21" y="23" width="8" height="8" fill="#fe3548"/>
+  <text x="40" y="33" fill="#ffe3e8" font-family="Consolas, SFMono-Regular, Liberation Mono, monospace" font-size="16" font-weight="700">git graph</text>
+  <g fill="none" stroke="#b073ad" stroke-width="1.5" stroke-linecap="round">
+    <path d="M719 21v11m0-3 8-6"/>
+    <circle cx="719" cy="19" r="2"/>
+    <circle cx="719" cy="34" r="2"/>
+    <circle cx="729" cy="21" r="2"/>
+  </g>
+  <rect x="18" y="60" width="724" height="116" rx="5" fill="#130e17"/>
+  <rect x="18" y="60" width="724" height="116" rx="5" fill="url(#grid)" opacity=".55"/>
+  <g fill="none" stroke-linecap="round" stroke-width="8" opacity=".2">
+    <path d="M49 117H711M153 117C189 117 194 80 231 80H302C336 80 347 117 383 117" stroke="#ff334e"/>
+    <path d="M302 117C337 117 350 154 386 154H482C525 154 537 117 578 117" stroke="#ac65e3"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-width="2.5">
+    <path d="M153 117C189 117 194 80 231 80H302C336 80 347 117 383 117" stroke="#d83a58"/>
+    <path d="M302 117C337 117 350 154 386 154H482C525 154 537 117 578 117" stroke="#a969ce"/>
+    <path d="M383 117C421 117 431 80 469 80H526C564 80 575 117 613 117" stroke="#b44873"/>
+  </g>
+  <rect x="49" y="115.5" width="662" height="3" rx="1.5" fill="url(#red)"/>
+  <g fill="#170d17" stroke-width="2">
+    <g stroke="#f34d66">
+      <circle cx="49" cy="117" r="4"/>
+      <circle cx="103" cy="117" r="5"/>
+      <circle cx="153" cy="117" r="6"/>
+      <circle cx="231" cy="117" r="5"/>
+      <circle cx="302" cy="117" r="6"/>
+      <circle cx="383" cy="117" r="6"/>
+      <circle cx="482" cy="117" r="5"/>
+      <circle cx="578" cy="117" r="6"/>
+      <circle cx="613" cy="117" r="6"/>
+      <circle cx="665" cy="117" r="5"/>
+      <circle cx="711" cy="117" r="7"/>
+    </g>
+    <g stroke="#cb5979">
+      <circle cx="231" cy="80" r="5"/>
+      <circle cx="302" cy="80" r="5"/>
+      <circle cx="469" cy="80" r="5"/>
+      <circle cx="526" cy="80" r="5"/>
+    </g>
+    <g stroke="#b97be2">
+      <circle cx="386" cy="154" r="5"/>
+      <circle cx="434" cy="154" r="5"/>
+      <circle cx="482" cy="154" r="5"/>
+    </g>
+  </g>
+  <circle cx="711" cy="117" r="3" fill="#ff657e"/>
+</svg>

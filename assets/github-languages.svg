@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="188" viewBox="0 0 760 188" role="img" aria-labelledby="title desc">
+  <title id="title">Most Used Languages</title>
+  <desc id="desc">TypeScript 26.7%, HTML 23.0%, Java 19.0%, CSS 17.1%, Kotlin 8.7%, C# 2.9%, Other 2.7%.</desc>
+  <path d="M12 .5H748L759.5 12V176L748 187.5H12L.5 176V12Z" fill="#13101a" stroke="#583247"/>
+  <path d="M.5 32V12L12 .5H80m679.5 155v20.5L748 187.5h-68" fill="none" stroke="#ff424d"/>
+  <g>
+    <rect x="30.00" y="26" width="186.67" height="10" fill="#ff4858"/>
+    <rect x="216.67" y="26" width="161.34" height="10" fill="#ff7582"/>
+    <rect x="378.01" y="26" width="133.11" height="10" fill="#c95c91"/>
+    <rect x="511.12" y="26" width="119.36" height="10" fill="#af76e6"/>
+    <rect x="630.48" y="26" width="60.76" height="10" fill="#826cda"/>
+    <rect x="691.24" y="26" width="20.13" height="10" fill="#7194e3"/>
+    <rect x="711.37" y="26" width="18.63" height="10" fill="#715878"/>
+  </g>
+  <g font-family="Consolas, SFMono-Regular, Liberation Mono, monospace" font-size="19">
+    <rect x="30" y="62" width="9" height="9" fill="#ff4858"/>
+    <text x="51" y="72" fill="#ead9f4">TypeScript</text>
+    <text x="343" y="72" text-anchor="end" fill="#d5b5e9">26.7%</text>
+    <rect x="388" y="62" width="9" height="9" fill="#ff7582"/>
+    <text x="409" y="72" fill="#ead9f4">HTML</text>
+    <text x="701" y="72" text-anchor="end" fill="#d5b5e9">23.0%</text>
+    <rect x="30" y="91" width="9" height="9" fill="#c95c91"/>
+    <text x="51" y="101" fill="#ead9f4">Java</text>
+    <text x="343" y="101" text-anchor="end" fill="#d5b5e9">19.0%</text>
+    <rect x="388" y="91" width="9" height="9" fill="#af76e6"/>
+    <text x="409" y="101" fill="#ead9f4">CSS</text>
+    <text x="701" y="101" text-anchor="end" fill="#d5b5e9">17.1%</text>
+    <rect x="30" y="120" width="9" height="9" fill="#826cda"/>
+    <text x="51" y="130" fill="#ead9f4">Kotlin</text>
+    <text x="343" y="130" text-anchor="end" fill="#d5b5e9">8.7%</text>
+    <rect x="388" y="120" width="9" height="9" fill="#7194e3"/>
+    <text x="409" y="130" fill="#ead9f4">C#</text>
+    <text x="701" y="130" text-anchor="end" fill="#d5b5e9">2.9%</text>
+    <rect x="30" y="149" width="9" height="9" fill="#715878"/>
+    <text x="51" y="159" fill="#ead9f4">Other</text>
+    <text x="343" y="159" text-anchor="end" fill="#d5b5e9">2.7%</text>
+  </g>
+</svg>
