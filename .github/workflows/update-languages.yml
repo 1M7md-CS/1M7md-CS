@@ -1,4 +1,4 @@
-name: Update language card
+name: Update GitHub profile cards
 
 on:
   schedule:
@@ -7,7 +7,7 @@ on:
   push:
     paths:
       - '.github/workflows/update-languages.yml'
-      - '.github/scripts/update-languages.mjs'
+      - '.github/scripts/update-profile-cards.mjs'
 
 permissions:
   contents: write
@@ -25,18 +25,18 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
 
-      - name: Render language card
+      - name: Render statistics and language cards
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: node .github/scripts/update-languages.mjs
+        run: node .github/scripts/update-profile-cards.mjs
 
-      - name: Publish card if it changed
+      - name: Publish cards if they changed
         run: |
-          if git diff --quiet -- assets/github-languages.svg; then
+          if git diff --quiet -- assets/github-languages.svg assets/github-stats.svg; then
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- assets/github-languages.svg
-          git commit -m 'Refresh most used languages'
+          git add -- assets/github-languages.svg assets/github-stats.svg
+          git commit -m 'Refresh GitHub profile cards'
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

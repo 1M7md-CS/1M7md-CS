@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="123" viewBox="0 0 760 123" role="img" aria-labelledby="title desc">
   <title id="title">GitHub Statistics</title>
-  <desc id="desc">20 public repositories, 11 stars, and 8 followers on 2026-12-26.</desc>
+  <desc id="desc">20 public repositories, 11 stars earned on public repositories excluding forks, and 8 followers.</desc>
   <path d="M12 .5H748L759.5 12V111L748 122.5H12L.5 111V12Z" fill="#13101a" stroke="#583247"/>
   <path d="M.5 32V12L12 .5H80m679.5 90v20.5L748 122.5h-68" fill="none" stroke="#ff424d"/>
   <path d="M251 25v72m244-72v72" fill="none" stroke="#43243e"/>

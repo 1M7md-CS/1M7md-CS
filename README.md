@@ -28,7 +28,7 @@
 ## `>` GitHub Statistics
 
 <p align="center">
-  <img src="./assets/github-stats.svg" width="760" alt="20 public repositories, 11 stars earned, and 8 followers." />
+  <img src="./assets/github-stats.svg" width="760" alt="Public GitHub repository, star, and follower counts." />
 </p>
 
 ## `>` Most Used Languages

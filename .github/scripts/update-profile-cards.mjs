@@ -8,7 +8,7 @@ const colors = ['#ff4858', '#ff7582', '#c95c91', '#af76e6', '#826cda', '#7194e3'
 async function github(endpoint) {
   const headers = {
     Accept: 'application/vnd.github+json',
-    'User-Agent': 'profile-language-card',
+    'User-Agent': 'profile-readme-cards',
   };
   if (token) headers.Authorization = `Bearer ${token}`;
 
@@ -23,8 +23,9 @@ async function github(endpoint) {
   return response.json();
 }
 
-async function languageTotals(account) {
+async function repositoryMetrics(account) {
   const totals = new Map();
+  let stars = 0;
   const repoList = `/users/${account}/repos?type=owner&per_page=100&sort=full_name`;
 
   for (let page = 1; ; page++) {
@@ -32,6 +33,10 @@ async function languageTotals(account) {
     for (const repository of repositories) {
       if (repository.fork || repository.private) continue;
 
+      if (!Number.isSafeInteger(repository.stargazers_count) || repository.stargazers_count < 0) {
+        throw new Error(`Invalid star count for ${repository.name}`);
+      }
+      stars += repository.stargazers_count;
       const name = encodeURIComponent(repository.name);
       const languages = await github(`/repos/${account}/${name}/languages`);
       for (const [language, bytes] of Object.entries(languages)) {
@@ -44,12 +49,13 @@ async function languageTotals(account) {
     if (repositories.length < 100) break;
   }
 
-  return [...totals].sort(([a, bytesA], [b, bytesB]) => bytesB - bytesA || a.localeCompare(b, 'en'));
+  const languages = [...totals].sort(([a, bytesA], [b, bytesB]) => bytesB - bytesA || a.localeCompare(b, 'en'));
+  return { languages, stars };
 }
 
 const escapeXml = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
-function renderCard(languages) {
+function renderLanguageCard(languages) {
   const sumBytes = (entries) => entries.reduce((sum, [, bytes]) => sum + bytes, 0);
   const totalBytes = sumBytes(languages);
   const percent = (bytes) => `${(bytes / totalBytes * 100).toFixed(1)}%`;
@@ -91,6 +97,36 @@ ${labels.length ? labels.join('\n') : '    <text x="30" y="76" fill="#ead9f4">No
 `;
 }
 
+function renderStatsCard(repositories, stars, followers) {
+  const metrics = [
+    { x: 31, value: repositories, label: 'Public repositories', color: '#ff5761' },
+    { x: 274, value: stars, label: 'Stars earned', color: '#ead9f4' },
+    { x: 517, value: followers, label: 'Followers', color: '#ead9f4' },
+  ];
+  const labels = metrics.map(({ x, value, label, color }) => `    <text x="${x}" y="65" fill="${color}" font-size="43" font-weight="700">${value}</text>
+    <text x="${x}" y="93" fill="#d2b7df" font-size="18">${label}</text>`);
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="123" viewBox="0 0 760 123" role="img" aria-labelledby="title desc">
+  <title id="title">GitHub Statistics</title>
+  <desc id="desc">${repositories} public repositories, ${stars} stars earned on public repositories excluding forks, and ${followers} followers.</desc>
+  <path d="M12 .5H748L759.5 12V111L748 122.5H12L.5 111V12Z" fill="#13101a" stroke="#583247"/>
+  <path d="M.5 32V12L12 .5H80m679.5 90v20.5L748 122.5h-68" fill="none" stroke="#ff424d"/>
+  <path d="M251 25v72m244-72v72" fill="none" stroke="#43243e"/>
+  <g font-family="Consolas, SFMono-Regular, Liberation Mono, monospace">
+${labels.join('\n')}
+  </g>
+</svg>
+`;
+}
+
 if (!owner) throw new Error('Set GITHUB_REPOSITORY_OWNER to the profile owner.');
-const languages = await languageTotals(encodeURIComponent(owner));
-await writeFile('assets/github-languages.svg', renderCard(languages));
+const account = encodeURIComponent(owner);
+const { public_repos: repositories, followers } = await github(`/users/${account}`);
+if (![repositories, followers].every((count) => Number.isSafeInteger(count) && count >= 0)) {
+  throw new Error('GitHub did not return public repository and follower counts.');
+}
+const { languages, stars } = await repositoryMetrics(account);
+await Promise.all([
+  writeFile('assets/github-languages.svg', renderLanguageCard(languages)),
+  writeFile('assets/github-stats.svg', renderStatsCard(repositories, stars, followers)),
+]);
