@@ -29,6 +29,8 @@
 
 <p align="center">
   <img src="./assets/github-stats.svg" width="760" alt="Public GitHub repository, star, and follower counts." />
+  <br />
+  <img src="https://komarev.com/ghpvc/?username=1M7md-CS&amp;label=Profile%20views&amp;color=ff424d&amp;style=flat-square" alt="Profile views" />
 </p>
 
 ## `>` Most Used Languages
